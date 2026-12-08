@@ -84,6 +84,12 @@ label { display: block; font-weight: 600; margin: 10px 0 4px; }
 .nav { display: flex; gap: 4px; flex-wrap: wrap; }
 .nav button { border: none; background: none; padding: 6px 10px; }
 .nav button.active { background: var(--brand-soft); color: var(--brand); font-weight: 700; }
+.console-entry {
+  border: 1px solid #ecd2a8; background: var(--warn-soft); color: var(--warn);
+  border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700;
+  white-space: nowrap;
+}
+.console-entry:hover { border-color: var(--warn); color: var(--warn); text-decoration: none; }
 .spacer { flex: 1; }
 .calendar-pill {
   background: var(--info-soft);

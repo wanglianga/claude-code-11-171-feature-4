@@ -113,4 +113,8 @@ class DayAdvanceIn(BaseModel):
     days: int = Field(default=1, ge=1, le=30)
 
 
+class ConsoleRevokeIn(BaseModel):
+    reason: str | None = None
+
+
 TokenOut.model_rebuild()

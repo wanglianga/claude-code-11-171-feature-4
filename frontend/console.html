@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>版务复核台 · 甲/乙区投稿限制与裁定原文</title>
+    <style>
+      :root {
+        --bg: #f5f6f8; --panel: #fff; --ink: #1f2733; --muted: #6b7686;
+        --line: #e3e7ed; --brand: #2f6f5e; --brand-soft: #e6f1ed;
+        --warn: #b45309; --warn-soft: #fef3e2; --danger: #b42318;
+        --danger-soft: #fdeceb; --info: #1d4ed8; --info-soft: #e8eefc;
+        --radius: 10px; --shadow: 0 1px 3px rgba(16, 24, 40, .08);
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; font: 14px/1.6 "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+      a { color: var(--brand); text-decoration: none; cursor: pointer; }
+      button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--line); background: #fff; padding: 6px 14px; color: var(--ink); }
+      button:hover { border-color: var(--brand); color: var(--brand); }
+      button.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+      button.primary:hover { opacity: .92; color: #fff; }
+      button.danger { color: var(--danger); border-color: #f0c4c0; }
+      button.danger:hover { background: var(--danger-soft); }
+      button.warn { color: var(--warn); border-color: #ecd2a8; }
+      button.small { padding: 3px 10px; font-size: 12px; }
+      button:disabled { opacity: .5; cursor: not-allowed; }
+      input { font: inherit; width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+      label { display: block; font-weight: 600; margin: 10px 0 4px; }
+      .c-topbar { background: var(--panel); border-bottom: 1px solid var(--line); box-shadow: var(--shadow); }
+      .c-topbar-inner { max-width: 1080px; margin: 0 auto; padding: 10px 18px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+      .c-brand { font-weight: 800; font-size: 16px; color: var(--brand); }
+      .spacer { flex: 1; }
+      .c-layout { max-width: 1080px; margin: 0 auto; padding: 18px; }
+      .c-panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; margin: 14px 0; }
+      .c-panel h2 { margin: 0 0 8px; font-size: 17px; }
+      .c-panel h3 { margin: 20px 0 8px; font-size: 15px; }
+      .muted { color: var(--muted); }
+      .small-text { font-size: 12px; }
+      .err-text { color: var(--danger); }
+      .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+      .badge { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 700; }
+      .badge.blue { background: var(--info-soft); color: var(--info); }
+      .badge.amber { background: var(--warn-soft); color: var(--warn); }
+      .badge.red { background: var(--danger-soft); color: var(--danger); }
+      .badge.green { background: var(--brand-soft); color: var(--brand); }
+      .notice { border-radius: 8px; padding: 10px 14px; margin: 10px 0; border: 1px solid; }
+      .notice.info { background: var(--info-soft); border-color: #c9d8f7; color: #274690; }
+      .notice.danger { background: var(--danger-soft); border-color: #f0c4c0; color: var(--danger); }
+      .notice.success { background: var(--brand-soft); border-color: #b9dcd2; color: var(--brand); }
+      .zone-switch { display: flex; gap: 6px; margin: 4px 0 0; }
+      .zone-btn { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 8px 18px; font-weight: 700; color: var(--muted); }
+      .zone-btn.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+      .zone-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .restriction-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; margin: 10px 0; background: #fff; }
+      .restriction-card.revoked { opacity: .62; background: #fafbfc; }
+      .code-tag { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 800; font-size: 15px; min-width: 34px; text-align: center; }
+      .action-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
+      .post-result { margin: 10px 0; }
+      .ruling-panel { border: 1px dashed #d8c79a; background: #fbfaf5; border-radius: 8px; padding: 12px 14px; min-height: 64px; }
+      .ruling-headline { font-weight: 700; font-size: 15px; white-space: pre-wrap; margin: 6px 0 10px; }
+      .ruling-meta { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+      .ruling-clauses { max-height: 320px; overflow: auto; margin: 8px 0 0; padding-left: 22px; font-size: 12px; color: #44505f; }
+      .ruling-clauses li { margin: 2px 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 13px; }
+      th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      th { color: var(--muted); font-weight: 700; background: #fafbfc; }
+      .toast { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); background: #1f2733; color: #fff; padding: 10px 18px; border-radius: 8px; z-index: 50; }
+      .toast.err { background: var(--danger); }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <header class="c-topbar">
+      <div class="c-topbar-inner">
+        <span class="c-brand">邻里兴趣社区 · 版务复核台（171-4）</span>
+        <span class="spacer"></span>
+        <span id="auth-who" class="small-text muted"></span>
+        <a href="/" class="small-text">← 返回 React 父应用</a>
+      </div>
+    </header>
+
+    <main class="c-layout">
+      <section class="c-panel" id="login-panel" hidden>
+        <h2>审核员登录</h2>
+        <p class="muted small-text">复核台操作需要甲/乙区在岗审核员或社区主：<b>duty</b>（甲乙两区值班审核员）、<b>modjia / karen</b>（甲区）、<b>modyi / ella</b>（乙区），密码统一 <code>pass1234</code>。也可由验证脚本预置同源 <code>cs_token</code>。</p>
+        <label for="login-user">账号</label>
+        <input id="login-user" value="duty" autocomplete="username" />
+        <label for="login-pass">密码</label>
+        <input id="login-pass" type="password" value="pass1234" autocomplete="current-password" />
+        <div style="margin-top:14px">
+          <button id="login-btn" class="primary">登录并进入复核台</button>
+        </div>
+        <p id="login-err" class="err-text"></p>
+      </section>
+
+      <section id="console-panel" hidden>
+        <div class="zone-switch" role="tablist" aria-label="复核区切换">
+          <button type="button" class="zone-btn" data-zone="c1" id="zone-c1" role="tab" aria-selected="true">甲区 c1 · 甲社区</button>
+          <button type="button" class="zone-btn" data-zone="c2" id="zone-c2" role="tab" aria-selected="false">乙区 c2 · 乙社区</button>
+        </div>
+
+        <div class="c-panel">
+          <div class="zone-head">
+            <h2 id="zone-title" style="margin:0">甲区复核台</h2>
+            <span id="zone-community" class="badge blue">甲社区·手作邻里</span>
+            <span id="zone-subject" class="muted small-text"></span>
+          </div>
+          <div class="notice info">
+            修复后的加载策略：首屏与“撤销 / 投稿核对”只请求紧凑状态（数 KiB），<b>不请求任何区的整份裁定原文</b>；
+            原文仅在显式点击入口（或已办记录中的原文按钮）时按当前区按需加载。
+            P、Q（甲区）与 R（乙区）是相互独立的限制：撤销 P 后仍会因 Q 被拒，Q 也撤销后才可送审；乙区 R 全程不受甲区影响。
+          </div>
+
+          <h3>当前生效的投稿限制（<span id="active-count">0</span>）</h3>
+          <div id="restriction-list"></div>
+
+          <div class="action-row">
+            <button type="button" id="check-post-btn" class="primary" data-action="posting-check">核对本方投稿结果</button>
+            <button type="button" id="open-ruling-btn" class="warn" data-action="open-ruling"
+                    data-testid="entry-ruling" data-ruling-key="c1">查看甲区裁定原文（整份）</button>
+          </div>
+          <div id="post-result" class="post-result" data-can-submit=""></div>
+
+          <h3>裁定原文面板（迟到的他区响应会被代际序号丢弃，绝不覆盖当前区）</h3>
+          <section id="ruling-panel" class="ruling-panel" data-ruling-zone="c1" data-ready="false" aria-live="polite">
+            <p class="muted" id="ruling-hint" style="margin:4px 0">尚未打开原文。点击上方“查看裁定原文”后才会发起请求；仅用键盘把焦点停在入口上、或悬停，都不会加载。</p>
+          </section>
+
+          <h3>已办记录（撤销留痕与已提交裁定；每行可打开<b>当前社区</b>原文）</h3>
+          <div id="records-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" hidden></div>
+    <script type="module" src="/src/console/console.ts"></script>
+  </body>
+</html>

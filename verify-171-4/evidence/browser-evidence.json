@@ -1,0 +1,1527 @@
+{
+  "startedAt": "2026-12-08T16:43:23.680Z",
+  "base": "http://127.0.0.1:8000",
+  "assertions": [
+    {
+      "name": "P1 冷开→撤P→Q核对 核心耗时 ≤ 850ms",
+      "ok": true,
+      "detail": "core=278ms（就绪后交互 63ms；含显式核对全程 591ms）"
+    },
+    {
+      "name": "P1 核心窗口脚本响应体合计 ≤ 24 KiB",
+      "ok": true,
+      "detail": "script(core窗口)=10007 B；全程脚本=10007 B"
+    },
+    {
+      "name": "P1 冷开窗口未请求任何区裁定原文",
+      "ok": true,
+      "detail": "无 ruling 请求"
+    },
+    {
+      "name": "P1 撤销后 P 卡片为 revoked",
+      "ok": true,
+      "detail": "revoked"
+    },
+    {
+      "name": "P1 Q 仍为 active（独立限制未被连带撤销）",
+      "ok": true,
+      "detail": "active"
+    },
+    {
+      "name": "P1 投稿结果显示因 Q 拒绝",
+      "ok": true,
+      "detail": "核对结果：拒绝投稿投稿被本区生效中的投稿限制拒绝：Q（Q-17）。各项限制相互独立，需逐项撤销。生效限制：QQ-17 — 甲区裁定 Q-17。撤销 P 后，Q 仍限制在活动公告栏投稿。"
+    },
+    {
+      "name": "P1 页面无 JS 错误",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "P2 焦点确实落在原文入口",
+      "ok": true,
+      "detail": "open-ruling"
+    },
+    {
+      "name": "P2 仅聚焦未点击：零裁定原文请求",
+      "ok": true,
+      "detail": "0 个"
+    },
+    {
+      "name": "P2 仅经过入口的资源量已记录且原文字节为 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "P3 c2 正文为乙区 R-24 实际内容",
+      "ok": true,
+      "detail": "乙区裁定 R-24。R 仍限制在读书讨论栏投稿，不受甲区复核影响。"
+    },
+    {
+      "name": "P3 c2 点击→正文可读 ≈110ms 量级（<400ms）",
+      "ok": true,
+      "detail": "page=137.5ms wall=229ms"
+    },
+    {
+      "name": "P3 c1 迟到响应确实返回（≈750ms，整份）",
+      "ok": true,
+      "detail": "arrival=859ms bytes=187326"
+    },
+    {
+      "name": "P3 迟到 c1 被标记 dropped 且未渲染",
+      "ok": true,
+      "detail": "{\"key\":\"c1\",\"clickToReadyMs\":807.9000000022352,\"clauseCount\":1800,\"bytesApprox\":187326,\"rendered\":false,\"dropped\":true}"
+    },
+    {
+      "name": "P3 c2 被标记 rendered",
+      "ok": true,
+      "detail": "{\"key\":\"c2\",\"clickToReadyMs\":137.5,\"clauseCount\":1800,\"bytesApprox\":187337,\"rendered\":true,\"dropped\":false}"
+    },
+    {
+      "name": "P3 c1 回来后面板区仍为 c2",
+      "ok": true,
+      "detail": "c2"
+    },
+    {
+      "name": "P3 面板只显示乙区原文（无甲区 Q-17 内容）",
+      "ok": true,
+      "detail": "乙区裁定原文汇编（c2） · 共 1800 条 · 响应体约 182.9 KiB · 点击到正文可读 138 ms乙区裁定 R-24。R 仍限制在读书讨论栏投稿，不受甲区复核影响。展开整份裁定原文（1800 条）乙区裁定 R-24。R 仍限制在读书讨论栏投稿，不受甲区复核影响。0001 投稿栏目说明。通过版务复核后仍保留独立投稿限制，并按条查阅案例。0002 投稿栏目说明。通过版务复核后仍保留独立"
+    },
+    {
+      "name": "P3 再等 1s 面板仍只显示 c2（c1 不重现）",
+      "ok": true,
+      "detail": "c2"
+    },
+    {
+      "name": "P3 控制台留下丢弃迟到 c1 的日志",
+      "ok": true,
+      "detail": "[console1714] 丢弃迟到/过期的 c1 原文响应 {key: c1, clickToReadyMs: 807.9000000022352, clauseCount: 1800, bytesApprox: 187326, rendered: false} {currentZone: c2, generation: 2, openSeq: 2}"
+    },
+    {
+      "name": "P3b 干净打开 c1：内容为甲区 Q-17 原文",
+      "ok": true,
+      "detail": "甲区裁定 Q-17。撤销 P 后，Q 仍限制在活动公告栏投稿。"
+    },
+    {
+      "name": "P3b c1 点击→可读 ≈750ms 量级（600–1200ms）",
+      "ok": true,
+      "detail": "page=759.2 wall=848"
+    },
+    {
+      "name": "P3b c1 原文响应体 >150KiB（整份）",
+      "ok": true,
+      "detail": "187326 B; meta=甲区裁定原文汇编（c1） · 共 1800 条 · 响应体约 182.9 KiB · 点击到正文可读 759 ms"
+    },
+    {
+      "name": "P3c 干净打开 c2：内容为乙区 R-24 原文",
+      "ok": true,
+      "detail": "乙区裁定 R-24。R 仍限制在读书讨论栏投稿，不受甲区复核影响。"
+    },
+    {
+      "name": "P3c c2 点击→可读 ≈110ms 量级（<400ms）",
+      "ok": true,
+      "detail": "page=117.6 wall=219"
+    },
+    {
+      "name": "P3c c2 原文响应体 >150KiB（整份）",
+      "ok": true,
+      "detail": "187337 B"
+    },
+    {
+      "name": "P4 从 P 已办记录打开的是当前社区 c1 原文",
+      "ok": true,
+      "detail": "甲区裁定 Q-17。撤销 P 后，Q 仍限制在活动公告栏投稿。"
+    },
+    {
+      "name": "P4 记录入口只触发 c1 ruling 请求",
+      "ok": true,
+      "detail": "/api/console/zones/c1/ruling"
+    },
+    {
+      "name": "P4 记录行属于撤销留痕且带处理信息",
+      "ok": true,
+      "detail": "限制撤销已撤销限制 P甲区投稿限制 P · 活动公告栏（专项复核）P-09第1日值班主任（171-4 甲乙两区值班审核员）值班审核员在复核台撤销该独立投稿限制查看当前社区原文"
+    },
+    {
+      "name": "P5a Q 撤销后闸门 allowed（可送审）",
+      "ok": true,
+      "detail": "核对结果：可送审当前社区已无生效投稿限制，投稿可进入本区稿件审核。服务端闸门已汇总当前社区全部 active 限制；新建投稿将进入本区既有稿件审核队列（先审后公开）。"
+    },
+    {
+      "name": "P5a 甲区已无 active 限制计数为 0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "P5b ben 甲区真实投稿成功（成功提示）",
+      "ok": true,
+      "detail": "共享稿已创建，向 1 个社区分别提交待审"
+    },
+    {
+      "name": "P5b 后端存在 ben 的新共享稿",
+      "ok": true,
+      "detail": "1714浏览器验证·甲区投稿·164331"
+    },
+    {
+      "name": "P5b 新稿在甲区生成 pending 审核分享",
+      "ok": true,
+      "detail": "{\"share_id\":8,\"community_id\":1,\"community_name\":\"甲社区·手作邻里\",\"community_is_private\":false,\"post_id\":5,\"status\":\"pending\",\"status_day\":1,\"status_note\":null,\"own_approved_version_no\":null,\"current_commit_version_no\":null,\"pending_version_no\":1,\"can_view\":true}"
+    },
+    {
+      "name": "P5c modjia 甲区批准成功提示",
+      "ok": true,
+      "detail": "已批准（仅对本区该版本生效）"
+    },
+    {
+      "name": "P5c 甲区审批项状态 approved（裁定已提交并留痕）",
+      "ok": true,
+      "detail": "{\"status\":\"approved\",\"by\":\"modjia\"}"
+    },
+    {
+      "name": "P5c 甲区分享已公开 active/full",
+      "ok": true,
+      "detail": "active"
+    },
+    {
+      "name": "P6a 乙区 R 全程仍 active（甲区撤销不跨区）",
+      "ok": true,
+      "detail": "[{\"code\":\"R\",\"status\":\"active\"}]"
+    },
+    {
+      "name": "P6a 乙区投稿核对因 R 拒绝",
+      "ok": true,
+      "detail": "核对结果：拒绝投稿投稿被本区生效中的投稿限制拒绝：R（R-24）。各项限制相互独立，需逐项撤销。生效限制：RR-24 — 乙区裁定 R-24。R 仍限制在读书讨论栏投稿，不受甲区复核影响。"
+    },
+    {
+      "name": "P6a 收尾面板显示乙区 R-24 原文",
+      "ok": true,
+      "detail": "乙区裁定 R-24。R 仍限制在读书讨论栏投稿，不受甲区复核影响。"
+    },
+    {
+      "name": "P6b ben 乙区投稿被后端 R 限制拒绝（错误提示含 R-24）",
+      "ok": true,
+      "detail": "你在「乙社区·慢工生活区」仍有 1 项生效中的投稿限制：R。R（R-24）乙区裁定 R-24。R 仍限制在读书讨论栏投稿，不受甲区复核影响。。请值班审核员在本社区复核台逐项撤销后再投稿；撤销其中一项不会清除其他独立限制，也不影响其他社区的限制。"
+    },
+    {
+      "name": "P6b 被拒投稿未落库（无该标题 Post）",
+      "ok": true,
+      "detail": "1714浏览器验证·乙区投稿·164335"
+    },
+    {
+      "name": "P6c 前置：gina 乙区投稿成功（无限制账号）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "P6c modyi 乙区批准成功提示",
+      "ok": true,
+      "detail": "已批准（仅对本区该版本生效）"
+    },
+    {
+      "name": "P6c 乙区审批项 approved 且处理人 modyi",
+      "ok": true,
+      "detail": "{\"status\":\"approved\",\"by\":\"modyi\"}"
+    }
+  ],
+  "phases": {
+    "P1": {
+      "coreElapsedMs": 278,
+      "interactionMs": 63,
+      "fullWithExplicitCheckMs": 591,
+      "scriptBytesInCoreWindow": 10007,
+      "scriptBytesAll": 10007,
+      "totalBytes": 27109,
+      "rulingRequests": 0,
+      "postResultText": "核对结果：拒绝投稿投稿被本区生效中的投稿限制拒绝：Q（Q-17）。各项限制相互独立，需逐项撤销。生效限制：QQ-17 — 甲区裁定 Q-17。撤销 P 后，Q 仍限制在活动公告栏投稿。",
+      "requests": [
+        {
+          "n": 1,
+          "method": "GET",
+          "path": "/console",
+          "resourceType": "document",
+          "status": 200,
+          "bytes": 9355,
+          "relReqMs": 7,
+          "relRespMs": 19
+        },
+        {
+          "n": 2,
+          "method": "GET",
+          "path": "/assets/console-pLgyrNMl.js",
+          "resourceType": "script",
+          "status": 200,
+          "bytes": 9296,
+          "relReqMs": 38,
+          "relRespMs": 72
+        },
+        {
+          "n": 3,
+          "method": "GET",
+          "path": "/assets/modulepreload-polyfill-B5Qt9EMX.js",
+          "resourceType": "script",
+          "status": 200,
+          "bytes": 711,
+          "relReqMs": 39,
+          "relRespMs": 70
+        },
+        {
+          "n": 4,
+          "method": "GET",
+          "path": "/api/auth/me",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 122,
+          "relReqMs": 73,
+          "relRespMs": 87
+        },
+        {
+          "n": 5,
+          "method": "GET",
+          "path": "/api/console/zones",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 557,
+          "relReqMs": 87,
+          "relRespMs": 125
+        },
+        {
+          "n": 6,
+          "method": "GET",
+          "path": "/api/console/zones/c1/state",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 3275,
+          "relReqMs": 126,
+          "relRespMs": 141
+        },
+        {
+          "n": 7,
+          "method": "POST",
+          "path": "/api/console/zones/c1/restrictions/P/revoke",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 3332,
+          "relReqMs": 240,
+          "relRespMs": 260
+        },
+        {
+          "n": 8,
+          "method": "POST",
+          "path": "/api/console/zones/c1/posting-check",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 461,
+          "relReqMs": 337,
+          "relRespMs": 348
+        }
+      ],
+      "console": [],
+      "pageErrors": []
+    },
+    "P3": {
+      "c2ClickToReadyPageMs": 137.5,
+      "c2ClickToReadyWallMs": 229,
+      "c2Headline": "乙区裁定 R-24。R 仍限制在读书讨论栏投稿，不受甲区复核影响。",
+      "c1ResponseArrivalMsAfterClick": 859,
+      "c1ResponseBytes": 187326,
+      "c1Timing": {
+        "key": "c1",
+        "clickToReadyMs": 807.9000000022352,
+        "clauseCount": 1800,
+        "bytesApprox": 187326,
+        "rendered": false,
+        "dropped": true
+      },
+      "c2Timing": {
+        "key": "c2",
+        "clickToReadyMs": 137.5,
+        "clauseCount": 1800,
+        "bytesApprox": 187337,
+        "rendered": true,
+        "dropped": false
+      },
+      "panelZoneAfterLate": "c2",
+      "panelSnippet": "乙区裁定原文汇编（c2） · 共 1800 条 · 响应体约 182.9 KiB · 点击到正文可读 138 ms乙区裁定 R-24。R 仍限制在读书讨论栏投稿，不受甲区复核影响。展开整份裁定原文（1800 条）乙区裁定 R-24。R 仍限制在读书讨论栏投稿，不受甲区复核影响。0001 投稿栏目说明。通过版务复核后仍保留独立投稿限制，并按条查阅案例。0002 投稿栏目说明。通过版务复核后仍保留独立投稿限制，并按条查阅案例。0003 投稿栏目说明。通过版务复核后仍保留独立投稿限制，并按条查阅案例。0004 投稿栏目说明。通过版务复核后仍保留独立投稿限制，并按条查阅案例。0005 投稿栏目说明。通过版务复核后仍保留独立投稿限制，并按条查阅案例。0006 投稿栏目说明。通过版务复核后仍保留独立投稿限制，并按条查阅案例。0007 投稿栏目说明。通过版务复核后仍保留独立投稿限制，并按条查阅案例。00",
+      "dropConsoleLog": "[console1714] 丢弃迟到/过期的 c1 原文响应 {key: c1, clickToReadyMs: 807.9000000022352, clauseCount: 1800, bytesApprox: 187326, rendered: false} {currentZone: c2, generation: 2, openSeq: 2}",
+      "requests": [
+        {
+          "n": 1,
+          "method": "GET",
+          "path": "/console",
+          "resourceType": "document",
+          "status": 200,
+          "bytes": 9355,
+          "relReqMs": 2,
+          "relRespMs": 10
+        },
+        {
+          "n": 2,
+          "method": "GET",
+          "path": "/assets/console-pLgyrNMl.js",
+          "resourceType": "script",
+          "status": 200,
+          "bytes": 9296,
+          "relReqMs": 17,
+          "relRespMs": 37
+        },
+        {
+          "n": 3,
+          "method": "GET",
+          "path": "/assets/modulepreload-polyfill-B5Qt9EMX.js",
+          "resourceType": "script",
+          "status": 200,
+          "bytes": 711,
+          "relReqMs": 17,
+          "relRespMs": 38
+        },
+        {
+          "n": 4,
+          "method": "GET",
+          "path": "/api/auth/me",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 122,
+          "relReqMs": 39,
+          "relRespMs": 46
+        },
+        {
+          "n": 5,
+          "method": "GET",
+          "path": "/api/console/zones",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 553,
+          "relReqMs": 47,
+          "relRespMs": 71
+        },
+        {
+          "n": 6,
+          "method": "GET",
+          "path": "/api/console/zones/c1/state",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 3274,
+          "relReqMs": 73,
+          "relRespMs": 85
+        },
+        {
+          "n": 7,
+          "method": "GET",
+          "path": "/api/console/zones/c1/ruling",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 187326,
+          "relReqMs": 144,
+          "relRespMs": 948
+        },
+        {
+          "n": 8,
+          "method": "GET",
+          "path": "/api/console/zones/c2/state",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 2016,
+          "relReqMs": 190,
+          "relRespMs": 201
+        },
+        {
+          "n": 9,
+          "method": "GET",
+          "path": "/api/console/zones/c2/ruling",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 187337,
+          "relReqMs": 238,
+          "relRespMs": 373
+        }
+      ],
+      "console": [
+        {
+          "type": "info",
+          "text": "[console1714] 丢弃迟到/过期的 c1 原文响应 {key: c1, clickToReadyMs: 807.9000000022352, clauseCount: 1800, bytesApprox: 187326, rendered: false} {currentZone: c2, generation: 2, openSeq: 2}"
+        }
+      ],
+      "pageErrors": []
+    },
+    "P3b": {
+      "clickToReadyPageMs": 759.2,
+      "wallMs": 848,
+      "headline": "甲区裁定 Q-17。撤销 P 后，Q 仍限制在活动公告栏投稿。",
+      "meta": "甲区裁定原文汇编（c1） · 共 1800 条 · 响应体约 182.9 KiB · 点击到正文可读 759 ms",
+      "responseBytes": 187326,
+      "requests": [
+        {
+          "n": 1,
+          "method": "GET",
+          "path": "/console",
+          "resourceType": "document",
+          "status": 200,
+          "bytes": 9355,
+          "relReqMs": 2,
+          "relRespMs": 10
+        },
+        {
+          "n": 2,
+          "method": "GET",
+          "path": "/assets/console-pLgyrNMl.js",
+          "resourceType": "script",
+          "status": 200,
+          "bytes": 9296,
+          "relReqMs": 16,
+          "relRespMs": 35
+        },
+        {
+          "n": 3,
+          "method": "GET",
+          "path": "/assets/modulepreload-polyfill-B5Qt9EMX.js",
+          "resourceType": "script",
+          "status": 200,
+          "bytes": 711,
+          "relReqMs": 16,
+          "relRespMs": 35
+        },
+        {
+          "n": 4,
+          "method": "GET",
+          "path": "/api/auth/me",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 122,
+          "relReqMs": 36,
+          "relRespMs": 43
+        },
+        {
+          "n": 5,
+          "method": "GET",
+          "path": "/api/console/zones",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 553,
+          "relReqMs": 44,
+          "relRespMs": 67
+        },
+        {
+          "n": 6,
+          "method": "GET",
+          "path": "/api/console/zones/c1/state",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 3274,
+          "relReqMs": 68,
+          "relRespMs": 79
+        },
+        {
+          "n": 7,
+          "method": "GET",
+          "path": "/api/console/zones/c1/ruling",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 187326,
+          "relReqMs": 135,
+          "relRespMs": 891
+        }
+      ]
+    },
+    "P3c": {
+      "clickToReadyPageMs": 117.6,
+      "wallMs": 219,
+      "headline": "乙区裁定 R-24。R 仍限制在读书讨论栏投稿，不受甲区复核影响。",
+      "responseBytes": 187337,
+      "requests": [
+        {
+          "n": 1,
+          "method": "GET",
+          "path": "/console",
+          "resourceType": "document",
+          "status": 200,
+          "bytes": 9355,
+          "relReqMs": 2,
+          "relRespMs": 7
+        },
+        {
+          "n": 2,
+          "method": "GET",
+          "path": "/assets/console-pLgyrNMl.js",
+          "resourceType": "script",
+          "status": 200,
+          "bytes": 9296,
+          "relReqMs": 13,
+          "relRespMs": 32
+        },
+        {
+          "n": 3,
+          "method": "GET",
+          "path": "/assets/modulepreload-polyfill-B5Qt9EMX.js",
+          "resourceType": "script",
+          "status": 200,
+          "bytes": 711,
+          "relReqMs": 13,
+          "relRespMs": 31
+        },
+        {
+          "n": 4,
+          "method": "GET",
+          "path": "/api/auth/me",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 122,
+          "relReqMs": 32,
+          "relRespMs": 39
+        },
+        {
+          "n": 5,
+          "method": "GET",
+          "path": "/api/console/zones",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 553,
+          "relReqMs": 39,
+          "relRespMs": 48
+        },
+        {
+          "n": 6,
+          "method": "GET",
+          "path": "/api/console/zones/c1/state",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 3274,
+          "relReqMs": 64,
+          "relRespMs": 74
+        },
+        {
+          "n": 7,
+          "method": "GET",
+          "path": "/api/console/zones/c2/state",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 2016,
+          "relReqMs": 169,
+          "relRespMs": 180
+        },
+        {
+          "n": 8,
+          "method": "GET",
+          "path": "/api/console/zones/c2/ruling",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 187337,
+          "relReqMs": 234,
+          "relRespMs": 349
+        }
+      ]
+    },
+    "P4": {
+      "rowText": "限制撤销已撤销限制 P甲区投稿限制 P · 活动公告栏（专项复核）P-09第1日值班主任（171-4 甲乙两区值班审核员）值班审核员在复核台撤销该独立投稿限制查看当前社区原文",
+      "headline": "甲区裁定 Q-17。撤销 P 后，Q 仍限制在活动公告栏投稿。",
+      "clickToReadyMs": 1091,
+      "requests": [
+        {
+          "n": 1,
+          "method": "GET",
+          "path": "/console",
+          "resourceType": "document",
+          "status": 200,
+          "bytes": 9355,
+          "relReqMs": 2,
+          "relRespMs": 10
+        },
+        {
+          "n": 2,
+          "method": "GET",
+          "path": "/assets/console-pLgyrNMl.js",
+          "resourceType": "script",
+          "status": 200,
+          "bytes": 9296,
+          "relReqMs": 16,
+          "relRespMs": 33
+        },
+        {
+          "n": 3,
+          "method": "GET",
+          "path": "/assets/modulepreload-polyfill-B5Qt9EMX.js",
+          "resourceType": "script",
+          "status": 200,
+          "bytes": 711,
+          "relReqMs": 17,
+          "relRespMs": 32
+        },
+        {
+          "n": 4,
+          "method": "GET",
+          "path": "/api/auth/me",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 122,
+          "relReqMs": 34,
+          "relRespMs": 40
+        },
+        {
+          "n": 5,
+          "method": "GET",
+          "path": "/api/console/zones",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 553,
+          "relReqMs": 41,
+          "relRespMs": 68
+        },
+        {
+          "n": 6,
+          "method": "GET",
+          "path": "/api/console/zones/c1/state",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 3274,
+          "relReqMs": 68,
+          "relRespMs": 88
+        },
+        {
+          "n": 7,
+          "method": "GET",
+          "path": "/api/console/zones/c1/ruling",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 187326,
+          "relReqMs": 147,
+          "relRespMs": 902
+        }
+      ]
+    },
+    "P5a": {
+      "postResultText": "核对结果：可送审当前社区已无生效投稿限制，投稿可进入本区稿件审核。服务端闸门已汇总当前社区全部 active 限制；新建投稿将进入本区既有稿件审核队列（先审后公开）。",
+      "requests": [
+        {
+          "n": 1,
+          "method": "GET",
+          "path": "/console",
+          "resourceType": "document",
+          "status": 200,
+          "bytes": 9355,
+          "relReqMs": 2,
+          "relRespMs": 9
+        },
+        {
+          "n": 2,
+          "method": "GET",
+          "path": "/assets/console-pLgyrNMl.js",
+          "resourceType": "script",
+          "status": 200,
+          "bytes": 9296,
+          "relReqMs": 15,
+          "relRespMs": 41
+        },
+        {
+          "n": 3,
+          "method": "GET",
+          "path": "/assets/modulepreload-polyfill-B5Qt9EMX.js",
+          "resourceType": "script",
+          "status": 200,
+          "bytes": 711,
+          "relReqMs": 15,
+          "relRespMs": 39
+        },
+        {
+          "n": 4,
+          "method": "GET",
+          "path": "/api/auth/me",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 122,
+          "relReqMs": 42,
+          "relRespMs": 45
+        },
+        {
+          "n": 5,
+          "method": "GET",
+          "path": "/api/console/zones",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 553,
+          "relReqMs": 49,
+          "relRespMs": 61
+        },
+        {
+          "n": 6,
+          "method": "GET",
+          "path": "/api/console/zones/c1/state",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 3274,
+          "relReqMs": 80,
+          "relRespMs": 93
+        },
+        {
+          "n": 7,
+          "method": "POST",
+          "path": "/api/console/zones/c1/restrictions/Q/revoke",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 3468,
+          "relReqMs": 165,
+          "relRespMs": 181
+        }
+      ]
+    },
+    "P5b": {
+      "title": "1714浏览器验证·甲区投稿·164331",
+      "pickedPills": [],
+      "toast": "共享稿已创建，向 1 个社区分别提交待审",
+      "postId": 5,
+      "jiaShareId": 8,
+      "jiaShareStatus": "pending",
+      "apiRequests": [
+        {
+          "n": 5,
+          "method": "GET",
+          "path": "/api/calendar",
+          "resourceType": "fetch",
+          "status": 401,
+          "bytes": 22,
+          "relReqMs": 81,
+          "relRespMs": 100
+        },
+        {
+          "n": 6,
+          "method": "POST",
+          "path": "/api/auth/login",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 173,
+          "relReqMs": 212,
+          "relRespMs": 283
+        },
+        {
+          "n": 7,
+          "method": "GET",
+          "path": "/api/communities",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 1383,
+          "relReqMs": 286,
+          "relRespMs": 299
+        },
+        {
+          "n": 8,
+          "method": "GET",
+          "path": "/api/calendar",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 17,
+          "relReqMs": 286,
+          "relRespMs": 298
+        },
+        {
+          "n": 9,
+          "method": "GET",
+          "path": "/api/communities/1",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 400,
+          "relReqMs": 399,
+          "relRespMs": 424
+        },
+        {
+          "n": 10,
+          "method": "GET",
+          "path": "/api/communities/1/members",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 1614,
+          "relReqMs": 400,
+          "relRespMs": 446
+        },
+        {
+          "n": 11,
+          "method": "GET",
+          "path": "/api/communities/1/review-queue",
+          "resourceType": "fetch",
+          "status": 403,
+          "bytes": 71,
+          "relReqMs": 400,
+          "relRespMs": 439
+        },
+        {
+          "n": 12,
+          "method": "GET",
+          "path": "/api/communities/1/reports",
+          "resourceType": "fetch",
+          "status": 403,
+          "bytes": 71,
+          "relReqMs": 400,
+          "relRespMs": 430
+        },
+        {
+          "n": 13,
+          "method": "GET",
+          "path": "/api/communities/1/audit",
+          "resourceType": "fetch",
+          "status": 403,
+          "bytes": 71,
+          "relReqMs": 400,
+          "relRespMs": 438
+        },
+        {
+          "n": 14,
+          "method": "GET",
+          "path": "/api/communities/1/shares",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 1809,
+          "relReqMs": 400,
+          "relRespMs": 470
+        },
+        {
+          "n": 15,
+          "method": "GET",
+          "path": "/api/communities",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 1383,
+          "relReqMs": 465,
+          "relRespMs": 553
+        },
+        {
+          "n": 16,
+          "method": "GET",
+          "path": "/api/communities/1/members",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 1614,
+          "relReqMs": 465,
+          "relRespMs": 555
+        },
+        {
+          "n": 17,
+          "method": "GET",
+          "path": "/api/communities/1/review-queue",
+          "resourceType": "fetch",
+          "status": 403,
+          "bytes": 71,
+          "relReqMs": 466,
+          "relRespMs": 540
+        },
+        {
+          "n": 18,
+          "method": "GET",
+          "path": "/api/communities/1/reports",
+          "resourceType": "fetch",
+          "status": 403,
+          "bytes": 71,
+          "relReqMs": 466,
+          "relRespMs": 537
+        },
+        {
+          "n": 19,
+          "method": "GET",
+          "path": "/api/communities/1/audit",
+          "resourceType": "fetch",
+          "status": 403,
+          "bytes": 71,
+          "relReqMs": 466,
+          "relRespMs": 538
+        },
+        {
+          "n": 20,
+          "method": "GET",
+          "path": "/api/communities/1/shares",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 1809,
+          "relReqMs": 466,
+          "relRespMs": 567
+        },
+        {
+          "n": 21,
+          "method": "POST",
+          "path": "/api/posts",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 1049,
+          "relReqMs": 593,
+          "relRespMs": 651
+        },
+        {
+          "n": 22,
+          "method": "GET",
+          "path": "/api/posts",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 1051,
+          "relReqMs": 654,
+          "relRespMs": 664
+        }
+      ]
+    },
+    "P5c": {
+      "toast": "已批准（仅对本区该版本生效）",
+      "itemId": 8,
+      "status": "approved",
+      "apiRequests": [
+        {
+          "n": 5,
+          "method": "GET",
+          "path": "/api/calendar",
+          "resourceType": "fetch",
+          "status": 401,
+          "bytes": 22,
+          "relReqMs": 81,
+          "relRespMs": 82
+        },
+        {
+          "n": 6,
+          "method": "POST",
+          "path": "/api/auth/login",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 172,
+          "relReqMs": 176,
+          "relRespMs": 236
+        },
+        {
+          "n": 7,
+          "method": "GET",
+          "path": "/api/communities",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 1152,
+          "relReqMs": 238,
+          "relRespMs": 247
+        },
+        {
+          "n": 8,
+          "method": "GET",
+          "path": "/api/calendar",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 17,
+          "relReqMs": 238,
+          "relRespMs": 246
+        },
+        {
+          "n": 9,
+          "method": "GET",
+          "path": "/api/communities/1",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 286,
+          "relReqMs": 343,
+          "relRespMs": 368
+        },
+        {
+          "n": 10,
+          "method": "GET",
+          "path": "/api/communities/1/members",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 1614,
+          "relReqMs": 343,
+          "relRespMs": 389
+        },
+        {
+          "n": 11,
+          "method": "GET",
+          "path": "/api/communities/1/review-queue",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 2458,
+          "relReqMs": 343,
+          "relRespMs": 401
+        },
+        {
+          "n": 12,
+          "method": "GET",
+          "path": "/api/communities/1/reports",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 2,
+          "relReqMs": 343,
+          "relRespMs": 372
+        },
+        {
+          "n": 13,
+          "method": "GET",
+          "path": "/api/communities/1/audit",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 7222,
+          "relReqMs": 343,
+          "relRespMs": 403
+        },
+        {
+          "n": 14,
+          "method": "GET",
+          "path": "/api/communities/1/shares",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 2273,
+          "relReqMs": 343,
+          "relRespMs": 414
+        },
+        {
+          "n": 15,
+          "method": "GET",
+          "path": "/api/communities/1/members",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 1614,
+          "relReqMs": 466,
+          "relRespMs": 499
+        },
+        {
+          "n": 16,
+          "method": "GET",
+          "path": "/api/communities/1/review-queue",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 2458,
+          "relReqMs": 466,
+          "relRespMs": 514
+        },
+        {
+          "n": 17,
+          "method": "GET",
+          "path": "/api/communities/1/reports",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 2,
+          "relReqMs": 466,
+          "relRespMs": 482
+        },
+        {
+          "n": 18,
+          "method": "GET",
+          "path": "/api/communities/1/audit",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 7222,
+          "relReqMs": 466,
+          "relRespMs": 524
+        },
+        {
+          "n": 19,
+          "method": "GET",
+          "path": "/api/communities/1/shares",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 2273,
+          "relReqMs": 466,
+          "relRespMs": 532
+        },
+        {
+          "n": 20,
+          "method": "POST",
+          "path": "/api/review-items/8/decision",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 524,
+          "relReqMs": 598,
+          "relRespMs": 619
+        },
+        {
+          "n": 21,
+          "method": "GET",
+          "path": "/api/communities/1/review-queue",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 2559,
+          "relReqMs": 623,
+          "relRespMs": 646
+        },
+        {
+          "n": 22,
+          "method": "GET",
+          "path": "/api/communities/1/shares",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 2434,
+          "relReqMs": 623,
+          "relRespMs": 659
+        }
+      ]
+    },
+    "P6a": {
+      "activeCodes": [
+        {
+          "code": "R",
+          "status": "active"
+        }
+      ],
+      "gateText": "核对结果：拒绝投稿投稿被本区生效中的投稿限制拒绝：R（R-24）。各项限制相互独立，需逐项撤销。生效限制：RR-24 — 乙区裁定 R-24。R 仍限制在读书讨论栏投稿，不受甲区复核影响。",
+      "c2Headline": "乙区裁定 R-24。R 仍限制在读书讨论栏投稿，不受甲区复核影响。",
+      "requests": [
+        {
+          "n": 1,
+          "method": "GET",
+          "path": "/console",
+          "resourceType": "document",
+          "status": 200,
+          "bytes": 9355,
+          "relReqMs": 3,
+          "relRespMs": 11
+        },
+        {
+          "n": 2,
+          "method": "GET",
+          "path": "/assets/console-pLgyrNMl.js",
+          "resourceType": "script",
+          "status": 200,
+          "bytes": 9296,
+          "relReqMs": 19,
+          "relRespMs": 42
+        },
+        {
+          "n": 3,
+          "method": "GET",
+          "path": "/assets/modulepreload-polyfill-B5Qt9EMX.js",
+          "resourceType": "script",
+          "status": 200,
+          "bytes": 711,
+          "relReqMs": 19,
+          "relRespMs": 41
+        },
+        {
+          "n": 4,
+          "method": "GET",
+          "path": "/api/auth/me",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 122,
+          "relReqMs": 43,
+          "relRespMs": 48
+        },
+        {
+          "n": 5,
+          "method": "GET",
+          "path": "/api/console/zones",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 550,
+          "relReqMs": 51,
+          "relRespMs": 64
+        },
+        {
+          "n": 6,
+          "method": "GET",
+          "path": "/api/console/zones/c1/state",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 3766,
+          "relReqMs": 84,
+          "relRespMs": 119
+        },
+        {
+          "n": 7,
+          "method": "GET",
+          "path": "/api/console/zones/c2/state",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 2016,
+          "relReqMs": 171,
+          "relRespMs": 180
+        },
+        {
+          "n": 8,
+          "method": "POST",
+          "path": "/api/console/zones/c2/posting-check",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 475,
+          "relReqMs": 270,
+          "relRespMs": 281
+        },
+        {
+          "n": 9,
+          "method": "GET",
+          "path": "/api/console/zones/c2/ruling",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 187337,
+          "relReqMs": 318,
+          "relRespMs": 433
+        }
+      ]
+    },
+    "P6b": {
+      "title": "1714浏览器验证·乙区投稿·164335",
+      "pickedPills": [],
+      "errToast": "你在「乙社区·慢工生活区」仍有 1 项生效中的投稿限制：R。R（R-24）乙区裁定 R-24。R 仍限制在读书讨论栏投稿，不受甲区复核影响。。请值班审核员在本社区复核台逐项撤销后再投稿；撤销其中一项不会清除其他独立限制，也不影响其他社区的限制。",
+      "leakedToDb": false,
+      "apiRequests": [
+        {
+          "n": 21,
+          "method": "POST",
+          "path": "/api/posts",
+          "resourceType": "fetch",
+          "status": 403,
+          "bytes": 346,
+          "relReqMs": 625,
+          "relRespMs": 632
+        }
+      ]
+    },
+    "P6c": {
+      "ginaPostId": 6,
+      "toast": "已批准（仅对本区该版本生效）",
+      "itemId": 9,
+      "status": "approved",
+      "apiRequests": [
+        {
+          "n": 5,
+          "method": "GET",
+          "path": "/api/calendar",
+          "resourceType": "fetch",
+          "status": 401,
+          "bytes": 22,
+          "relReqMs": 73,
+          "relRespMs": 86
+        },
+        {
+          "n": 6,
+          "method": "POST",
+          "path": "/api/auth/login",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 171,
+          "relReqMs": 158,
+          "relRespMs": 228
+        },
+        {
+          "n": 7,
+          "method": "GET",
+          "path": "/api/communities",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 1152,
+          "relReqMs": 230,
+          "relRespMs": 241
+        },
+        {
+          "n": 8,
+          "method": "GET",
+          "path": "/api/calendar",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 17,
+          "relReqMs": 230,
+          "relRespMs": 241
+        },
+        {
+          "n": 9,
+          "method": "GET",
+          "path": "/api/communities/2",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 303,
+          "relReqMs": 343,
+          "relRespMs": 363
+        },
+        {
+          "n": 10,
+          "method": "GET",
+          "path": "/api/communities/2/members",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 1608,
+          "relReqMs": 343,
+          "relRespMs": 388
+        },
+        {
+          "n": 11,
+          "method": "GET",
+          "path": "/api/communities/2/review-queue",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 1836,
+          "relReqMs": 343,
+          "relRespMs": 402
+        },
+        {
+          "n": 12,
+          "method": "GET",
+          "path": "/api/communities/2/reports",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 2,
+          "relReqMs": 343,
+          "relRespMs": 369
+        },
+        {
+          "n": 13,
+          "method": "GET",
+          "path": "/api/communities/2/audit",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 5233,
+          "relReqMs": 343,
+          "relRespMs": 399
+        },
+        {
+          "n": 14,
+          "method": "GET",
+          "path": "/api/communities/2/shares",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 1757,
+          "relReqMs": 343,
+          "relRespMs": 417
+        },
+        {
+          "n": 15,
+          "method": "GET",
+          "path": "/api/communities/2/members",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 1608,
+          "relReqMs": 415,
+          "relRespMs": 485
+        },
+        {
+          "n": 16,
+          "method": "GET",
+          "path": "/api/communities/2/review-queue",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 1836,
+          "relReqMs": 415,
+          "relRespMs": 497
+        },
+        {
+          "n": 17,
+          "method": "GET",
+          "path": "/api/communities/2/reports",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 2,
+          "relReqMs": 415,
+          "relRespMs": 459
+        },
+        {
+          "n": 18,
+          "method": "GET",
+          "path": "/api/communities/2/audit",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 5233,
+          "relReqMs": 415,
+          "relRespMs": 498
+        },
+        {
+          "n": 19,
+          "method": "GET",
+          "path": "/api/communities/2/shares",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 1757,
+          "relReqMs": 415,
+          "relRespMs": 505
+        },
+        {
+          "n": 20,
+          "method": "POST",
+          "path": "/api/review-items/9/decision",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 470,
+          "relReqMs": 540,
+          "relRespMs": 558
+        },
+        {
+          "n": 21,
+          "method": "GET",
+          "path": "/api/communities/2/review-queue",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 1936,
+          "relReqMs": 561,
+          "relRespMs": 612
+        },
+        {
+          "n": 22,
+          "method": "GET",
+          "path": "/api/communities/2/shares",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 1865,
+          "relReqMs": 561,
+          "relRespMs": 619
+        }
+      ]
+    }
+  },
+  "metricsP2": {
+    "entryLabel": "查看甲区裁定原文（整份）",
+    "dwellMs": 600,
+    "requestCount": 6,
+    "scriptBytes": 10007,
+    "totalBytes": 23311,
+    "rulingBytes": 0,
+    "requests": [
+      {
+        "n": 1,
+        "method": "GET",
+        "path": "/console",
+        "resourceType": "document",
+        "status": 200,
+        "bytes": 9355,
+        "relReqMs": 3,
+        "relRespMs": 9
+      },
+      {
+        "n": 2,
+        "method": "GET",
+        "path": "/assets/console-pLgyrNMl.js",
+        "resourceType": "script",
+        "status": 200,
+        "bytes": 9296,
+        "relReqMs": 16,
+        "relRespMs": 46
+      },
+      {
+        "n": 3,
+        "method": "GET",
+        "path": "/assets/modulepreload-polyfill-B5Qt9EMX.js",
+        "resourceType": "script",
+        "status": 200,
+        "bytes": 711,
+        "relReqMs": 16,
+        "relRespMs": 45
+      },
+      {
+        "n": 4,
+        "method": "GET",
+        "path": "/api/auth/me",
+        "resourceType": "fetch",
+        "status": 200,
+        "bytes": 122,
+        "relReqMs": 47,
+        "relRespMs": 101
+      },
+      {
+        "n": 5,
+        "method": "GET",
+        "path": "/api/console/zones",
+        "resourceType": "fetch",
+        "status": 200,
+        "bytes": 553,
+        "relReqMs": 102,
+        "relRespMs": 135
+      },
+      {
+        "n": 6,
+        "method": "GET",
+        "path": "/api/console/zones/c1/state",
+        "resourceType": "fetch",
+        "status": 200,
+        "bytes": 3274,
+        "relReqMs": 136,
+        "relRespMs": 148
+      }
+    ]
+  },
+  "finishedAt": "2026-12-08T16:43:38.618Z",
+  "summary": {
+    "total": 44,
+    "passed": 44,
+    "failed": 0
+  }
+}

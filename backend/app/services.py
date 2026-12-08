@@ -238,6 +238,99 @@ def _moderator_ids(db: Session, community_id: int) -> list[int]:
     return ids
 
 
+# ---------- 171-4 复核台：相互独立的投稿限制（甲 P/Q、乙 R）与裁定留痕 ----------
+RESTRICTION_ACTIVE = "active"
+RESTRICTION_REVOKED = "revoked"
+
+
+def active_restrictions(db: Session, community_id: int, user_id: int) -> list[m.PostingRestriction]:
+    """该作者在当前社区仍生效的全部限制；按 id 稳定排序（P 在 Q 前）。"""
+    return list(db.scalars(select(m.PostingRestriction).where(
+        m.PostingRestriction.community_id == community_id,
+        m.PostingRestriction.user_id == user_id,
+        m.PostingRestriction.status == RESTRICTION_ACTIVE,
+    ).order_by(m.PostingRestriction.id)).all())
+
+
+def restriction_blocker_view(r: m.PostingRestriction) -> dict:
+    return {
+        "code": r.code,
+        "ruling_no": r.ruling_no,
+        "title": r.title,
+        "summary": r.summary,
+        "original_key": r.original_key,
+    }
+
+
+def posting_gate(db: Session, community: m.Community, user: m.User) -> dict:
+    """投稿核对：实时汇总当前社区的全部 active 限制。
+
+    关键不变量：撤销 P 后 Q 仍在 blockers 中；只有全部限制撤销后才 allowed。
+    这个判断在服务端完成，前端无论加载多少内容都不能跳过。
+    """
+    blockers = active_restrictions(db, community.id, user.id)
+    return {
+        "allowed": not blockers,
+        "community_id": community.id,
+        "community_slug": community.slug,
+        "community_name": community.name,
+        "user_id": user.id,
+        "username": user.username,
+        "blockers": [restriction_blocker_view(r) for r in blockers],
+        "message": (
+            "当前社区已无生效投稿限制，投稿可进入本区稿件审核。"
+            if not blockers else
+            "投稿被本区生效中的投稿限制拒绝："
+            + "、".join(f"{b.code}（{b.ruling_no}）" for b in blockers)
+            + "。各项限制相互独立，需逐项撤销。"
+        ),
+    }
+
+
+def assert_posting_allowed(db: Session, community: m.Community, user: m.User) -> None:
+    gate = posting_gate(db, community, user)
+    if not gate["allowed"]:
+        details = "；".join(
+            f"{b['code']}（{b['ruling_no']}）{b['summary']}" for b in gate["blockers"]
+        )
+        raise DomainError(
+            f"你在「{community.name}」仍有 {len(gate['blockers'])} 项生效中的投稿限制："
+            f"{'、'.join(b['code'] for b in gate['blockers'])}。{details}。"
+            "请值班审核员在本社区复核台逐项撤销后再投稿；撤销其中一项不会清除其他独立限制，"
+            "也不影响其他社区的限制。",
+            "posting_restricted", 403,
+        )
+
+
+def revoke_restriction(db: Session, actor: m.User, community: m.Community,
+                       subject_user_id: int, code: str, reason: str | None,
+                       day: int) -> m.PostingRestriction:
+    """撤销单条投稿限制（只动这一条），并落审计与通知；保留已提交裁定与记录。"""
+    require_moderator(db, community, actor)
+    r = db.scalar(select(m.PostingRestriction).where(
+        m.PostingRestriction.community_id == community.id,
+        m.PostingRestriction.user_id == subject_user_id,
+        m.PostingRestriction.code == code,
+    ))
+    if r is None:
+        raise DomainError(f"本区该作者没有代号为 {code} 的投稿限制", "not_found", 404)
+    if r.status == RESTRICTION_REVOKED:
+        raise DomainError(f"限制 {code} 已撤销，不能重复操作", "already_revoked", 409)
+    r.status = RESTRICTION_REVOKED
+    r.revoked_day = day
+    r.revoked_by_id = actor.id
+    r.revoke_reason = (reason or "").strip() or "值班审核员在复核台撤销该独立投稿限制"
+    audit(db, day, "console.restriction.revoke", actor.id, community.id,
+          details={"code": r.code, "ruling_no": r.ruling_no,
+                   "original_key": r.original_key, "target_user_id": r.user_id,
+                   "reason": r.revoke_reason})
+    notify(db, r.user_id, "restriction_revoked",
+           f"「{community.name}」的投稿限制 {r.code}（裁定 {r.ruling_no}）已于第{day}日撤销。"
+           f"其余独立限制与其他社区限制不受影响；投稿前以复核台实时核对结果为准。",
+           day, community.id, "restriction", r.id)
+    return r
+
+
 # ---------- 共享稿与跨区分享 ----------
 def create_post(db: Session, author: m.User, title: str, body: str,
                 community_ids: list[int], day: int, author_note: str | None = None
@@ -252,6 +345,8 @@ def create_post(db: Session, author: m.User, title: str, body: str,
             raise DomainError(f"社区 {cid} 不存在", "not_found", 404)
         if not can_view_community(db, c, author.id):
             raise DomainError(f"你不是「{c.name}」成员，不能向该区分享")
+        # 171-4：成员资格通过后，仍须实时通过本社区全部独立投稿限制（P/Q/R…）
+        assert_posting_allowed(db, c, author)
     post = m.Post(author_id=author.id, title=title.strip(), created_day=day)
     db.add(post)
     db.flush()
@@ -295,6 +390,7 @@ def share_existing_post(db: Session, author: m.User, post: m.Post,
         raise DomainError("来源稿已删除，不能再发起新分享")
     if not can_view_community(db, community, author.id):
         raise DomainError("你不是该社区成员，不能向该区分享")
+    assert_posting_allowed(db, community, author)
     existing = db.scalar(select(m.Share).where(
         m.Share.post_id == post.id, m.Share.community_id == community.id))
     if existing is not None:

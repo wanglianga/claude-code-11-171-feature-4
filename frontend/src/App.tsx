@@ -48,6 +48,9 @@ export default function App() {
                 onClick={() => go({ name: n.key } as Route)}>{n.label}</button>
             ))}
           </nav>
+          <a className="console-entry" href="/console" title="171-4 甲/乙区复核台：独立投稿限制 P/Q/R 与裁定原文按需加载">
+            甲乙复核台
+          </a>
           <span className="spacer" />
           <span className="calendar-pill">逻辑日 第 {cal.data?.current_day ?? '?'} 日</span>
           <button className="small" onClick={() => advance(1)}>推进 1 日</button>

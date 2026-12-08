@@ -256,3 +256,33 @@ class ReadEvent(Base):
     share_id: Mapped[int] = mapped_column(ForeignKey("shares.id"), index=True)
     version_id: Mapped[Optional[int]] = mapped_column(ForeignKey("post_versions.id"), nullable=True)
     day: Mapped[int] = mapped_column(Integer)
+
+
+class PostingRestriction(Base):
+    """171-4 复核台：按社区对某作者生效的、相互独立的投稿限制（如甲区 P、Q，乙区 R）。
+
+    每条限制对应一份“裁定原文”资产（original_key 指向 c1/c2 全文）。
+    撤销只改变本条状态，绝不影响同区其他限制或其他社区的限制；
+    投稿闸门实时汇总该作者在当前社区的全部 active 限制，不允许因前端少加载而跳过判断。
+    """
+    __tablename__ = "posting_restrictions"
+    __table_args__ = (
+        UniqueConstraint("community_id", "user_id", "code", name="uq_restriction_code"),
+    )
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    community_id: Mapped[int] = mapped_column(ForeignKey("communities.id"), index=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    # 限制代号：甲区 P / Q，乙区 R（同一社区内彼此独立）
+    code: Mapped[str] = mapped_column(String(16))
+    # 关联裁定编号，如 Q-17、R-24、P-09
+    ruling_no: Mapped[str] = mapped_column(String(64))
+    title: Mapped[str] = mapped_column(String(256))
+    # 紧凑的关键裁定条款（复核台列表/投稿拒绝原因直接使用，不需要下载原文）
+    summary: Mapped[str] = mapped_column(Text)
+    # 裁定原文资产键：c1=甲区整份原文，c2=乙区整份原文（按需才请求）
+    original_key: Mapped[str] = mapped_column(String(32))
+    status: Mapped[str] = mapped_column(String(16), default="active", index=True)  # active / revoked
+    created_day: Mapped[int] = mapped_column(Integer)
+    revoked_day: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
+    revoked_by_id: Mapped[Optional[int]] = mapped_column(ForeignKey("users.id"), nullable=True)
+    revoke_reason: Mapped[Optional[str]] = mapped_column(Text, nullable=True)

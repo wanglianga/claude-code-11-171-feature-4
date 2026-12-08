@@ -6,7 +6,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 
 from .database import Base, engine
-from .routers import communities, posts, moderation, misc
+from .routers import communities, posts, moderation, misc, console
 
 Base.metadata.create_all(bind=engine)
 
@@ -27,6 +27,7 @@ app.include_router(communities.router, prefix="/api", tags=["社区与成员"])
 app.include_router(posts.router, prefix="/api", tags=["共享稿与审核"])
 app.include_router(moderation.router, prefix="/api", tags=["回复与举报"])
 app.include_router(misc.router, prefix="/api", tags=["搜索/通知/审计"])
+app.include_router(console.router, prefix="/api", tags=["171-4 甲乙复核台"])
 
 
 @app.exception_handler(Exception)
@@ -40,6 +41,17 @@ _static_dir = os.environ.get("STATIC_DIR", "/app/frontend/dist")
 if os.path.isdir(_static_dir):
     app.mount("/assets", StaticFiles(directory=os.path.join(_static_dir, "assets")),
               name="assets")
+
+    @app.get("/console", include_in_schema=False)
+    @app.get("/console.html", include_in_schema=False)
+    def console_page():
+        """171-4 轻量复核台（独立 Vite 入口，原生 TS，按需加载裁定原文）。"""
+        from fastapi.responses import FileResponse
+        page = os.path.join(_static_dir, "console.html")
+        if os.path.isfile(page):
+            return FileResponse(page)
+        return JSONResponse(status_code=404,
+                            content={"detail": "复核台页面未构建：请先在 frontend 执行 npm run build"})
 
     @app.get("/{full_path:path}", include_in_schema=False)
     def spa(full_path: str):

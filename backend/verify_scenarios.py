@@ -47,6 +47,7 @@ def main() -> int:
     modjia, modyi, modbing, modding = (u(db, "modjia"), u(db, "modyi"),
                                        u(db, "modbing"), u(db, "modding"))
     karen, ella = u(db, "karen"), u(db, "ella")
+    duty = u(db, "duty")
     jia, yi, bing, ding = c(db, "jia"), c(db, "yi"), c(db, "bing"), c(db, "ding")
     main_post = db.get(m.Post, 1)
     car_post = db.get(m.Post, 3)
@@ -258,9 +259,14 @@ def main() -> int:
     frank_notes = db.scalars(select(m.Notification).where(m.Notification.user_id == frank.id)).all()
     check("frank 的通知不含丁区任何内容",
           all(n.community_id != ding.id and "丁" not in n.text for n in frank_notes))
+    # 171-4 种子新增跨甲乙两区值班审核员 duty（甲区版务之一，举报时同样收件）。
+    # 注意 karen 在本场景后段会被撤岗，但她在举报产生时仍是甲区审核员，历史通知保留，
+    # 因此收件集合按“甲区版务名单（含本场景内被撤岗的 karen）”核对，断言意图不变：不发给本区版务之外的人。
+    jia_report_recipients = {modjia.id, karen.id, duty.id}
+    report_new = db.scalars(select(m.Notification).where(m.Notification.type == "report_new")).all()
     check("举报类通知只发给本区版务",
-          all(n.user_id in {modjia.id, karen.id} for n in db.scalars(
-              select(m.Notification).where(m.Notification.type == "report_new")).all()))
+          all(n.user_id in jia_report_recipients for n in report_new)
+          and {n.user_id for n in report_new} <= jia_report_recipients)
 
     # ---------- O. 改稿与审核同刻核对实际文本：快照不一致即拦截 ----------
     snap_post = svc.create_post(db, alice, "快照校验稿", "原始提交文本。", [jia.id], day3)

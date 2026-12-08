@@ -72,6 +72,10 @@ def build():
     ivan = _u(db, "ivan", "艾文（甲区+丁区成员）")
     karen = _u(db, "karen", "卡伦（甲区审核员）")
     ella = _u(db, "ella", "艾拉（乙区审核员）")
+    # 171-4 复核台专用“本方作者”：甲区 P、Q 两项独立限制，乙区 R 一项同期生效限制
+    ben = _u(db, "ben", "白本（171-4 甲/乙区本方作者）")
+    # 跨甲/乙两区的值班审核员：可在同一复核台切换 c1/c2 完成撤销与原文竞态核对
+    duty = _u(db, "duty", "值班主任（171-4 甲乙两区值班审核员）")
 
     # ---- 社区与明示规则 ----
     jia = _c(db, "jia", "甲社区·手作邻里", "开放式兴趣社区",
@@ -85,9 +89,9 @@ def build():
               private=True)
 
     # ---- 成员申请→批准（完整走申请流程） ----
-    for u in (alice, frank, ivan, karen):
+    for u in (alice, frank, ivan, karen, ben, duty):
         _join(db, u, jia)
-    for u in (alice, frank, gina, ella):
+    for u in (alice, frank, gina, ella, ben, duty):
         _join(db, u, yi)
     for u in (alice, henry):
         _join(db, u, bing)
@@ -96,6 +100,9 @@ def build():
     # 注意：alice 不是丁社区成员；frank 也不是丁社区成员
     svc.set_moderator(db, mod_jia, jia, karen.id, True, day)
     svc.set_moderator(db, mod_yi, yi, ella.id, True, day)
+    # 值班主任同时是甲、乙两区在岗审核员（同一复核台可切区；权限仍逐区实时校验）
+    svc.set_moderator(db, mod_jia, jia, duty.id, True, day)
+    svc.set_moderator(db, mod_yi, yi, duty.id, True, day)
 
     # ---- 主场景：同一作者向甲乙丙分享同一份共享稿 v1（100 字，错误地址） ----
     post = svc.create_post(
@@ -164,6 +171,28 @@ def build():
     svc.share_view(db, share_jia, frank, day)
     svc.share_view(db, share_yi, gina, day)
     svc.share_view(db, share_bing, henry, day)
+    db.commit()
+
+    # ---- 171-4 复核台场景：ben 在甲区有 P、Q 两项独立限制，乙区有 R ----
+    # 必须放在全部既有发帖/审批之后：这些限制只作用于专用账号 ben，
+    # 不影响 alice/frank 等既有场景与 55 项领域断言。
+    def _restriction(community, code, ruling_no, title, summary, original_key):
+        db.add(m.PostingRestriction(
+            community_id=community.id, user_id=ben.id, code=code,
+            ruling_no=ruling_no, title=title, summary=summary,
+            original_key=original_key, status="active", created_day=day,
+        ))
+
+    _restriction(jia, "P", "P-09",
+                 "甲区投稿限制 P · 活动公告栏（专项复核）",
+                 "甲区裁定 P-09：P 项限制要求活动公告栏投稿先经专项复核；"
+                 "P 与 Q 是两项相互独立的限制，撤销 P 不会解除 Q。", "c1")
+    _restriction(jia, "Q", "Q-17",
+                 "甲区投稿限制 Q · 活动公告栏（Q-17）",
+                 "甲区裁定 Q-17。撤销 P 后，Q 仍限制在活动公告栏投稿。", "c1")
+    _restriction(yi, "R", "R-24",
+                 "乙区投稿限制 R · 读书讨论栏（R-24）",
+                 "乙区裁定 R-24。R 仍限制在读书讨论栏投稿，不受甲区复核影响。", "c2")
     db.commit()
 
     print(f"种子完成：逻辑日 {svc.current_day(db)}")

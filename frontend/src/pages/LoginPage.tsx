@@ -3,6 +3,8 @@ import { useAuth, useToast } from '../state'
 
 const DEMO_ACCOUNTS = [
   ['alice', '林安安（活动作者，甲乙丙成员）'],
+  ['ben', '白本（171-4 本方作者：甲区 P/Q、乙区 R 限制）'],
+  ['duty', '值班主任（171-4 甲乙两区复核台审核员）'],
   ['modjia', '周甲管（甲社区主/审核员）'],
   ['modyi', '吴乙管（乙社区主/审核员）'],
   ['modbing', '郑丙管（丙社区主/审核员）'],
